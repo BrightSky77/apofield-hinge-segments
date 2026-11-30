@@ -10,6 +10,8 @@ ApoField predicts the unbound (apo) structure of a protein chain from its bound 
 
 ApoField sets its segment boundaries from a single chain-averaged vector, starting from equal-length blocks. It may therefore miss where the protein actually bends.
 
+![Holo and apo structures, and equal-length versus hinge-based cuts](figs/fig1_concept.png)
+
 This proposal does two things.
 
 1. Measures how much of the flex error comes from **where the segments are cut**.
@@ -17,11 +19,9 @@ This proposal does two things.
 
 To check whether this direction is worth pursuing, I ran a quick preliminary test on a public antibody–antigen dataset. I took 31 proteins whose bound and unbound structures differ by more than 2 Å and cut each into 12 rigid pieces in three ways. After moving each piece to best match the true apo structure, the remaining Cα RMSD was as follows.
 
-| Boundaries | Residual |
-|---|---|
-| Equal-length blocks | 1.35 Å |
-| Holo-only ANM boundaries | 0.78 Å |
-| Oracle-optimal boundaries | 0.67 Å |
+![Preliminary test results](figs/fig2_preliminary.png)
+
+Cutting at hinges found from the holo structure alone brought the error from 1.35 Å down to 0.78 Å, close to the 0.67 Å reached with the best possible cuts.
 
 ## 2. Background
 
@@ -37,7 +37,7 @@ General structure predictors such as AlphaFold 3 can produce such structures, bu
 
 ### How ApoField sets segment boundaries
 
-Apofield predicts apo structures for chains in PINDER complexes and proceeds in four steps.
+ApoField predicts apo structures for chains in PINDER complexes and proceeds in four steps.
 
 1. It starts from a per-residue blend of the holo and AlphaFold DB structures.
 2. It assigns residues softly to K = 12 segments.
