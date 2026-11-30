@@ -2,7 +2,7 @@
 
 **Why ApoField fails on large conformational changes, and fixing where it cuts the chain**
 
-Course research proposal building on ApoField, a holo→apo structure prediction project in Prof. Ruishan Liu's lab (USC) that I am working on with PhD student Jaewon Choi.
+Course research proposal building on ApoField, a holo→apo structure prediction project in Prof. Ruishan Liu's lab (USC). The project is led by PhD student Jaewon Choi, and I work on it with Ganghee Lee and Ryunki Hong. The hinge-based boundary study in this proposal is my individual course project.
 
 ## 1. Summary
 
@@ -37,7 +37,7 @@ General structure predictors such as AlphaFold 3 can produce such structures, bu
 
 ### How ApoField sets segment boundaries
 
-ApoField is led by PhD student Jaewon Choi and advised by Prof. Ruishan Liu. It predicts apo structures for chains in PINDER complexes and proceeds in four steps.
+Apofield predicts apo structures for chains in PINDER complexes and proceeds in four steps.
 
 1. It starts from a per-residue blend of the holo and AlphaFold DB structures.
 2. It assigns residues softly to K = 12 segments.
