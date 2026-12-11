@@ -105,7 +105,7 @@ This proposal extends the molecular dynamics (MD) techniques covered in the clas
 I place the segment boundaries at hinge positions found from the holo structure alone.
 
 1. Build an ANM on the holo Cα atoms, connecting residues within 13 Å.
-2. Take the 20 lowest-frequency normal modes, which describe how the protein naturally flexes. Each mode is scaled by 1/sqrt(eigenvalue) so that easier motions count more.
+2. Take the 20 lowest-frequency normal modes, which describe how the protein naturally flexes. Each mode is scaled by 1/sqrt(eigenvalue) so that easier motions count more. These settings are standard choices, and Section 4 shows that the results barely change with other cutoffs and mode counts.
 3. For each candidate contiguous segment, compute the part of the mode displacements that one rigid-body motion of that segment cannot explain.
 4. Use dynamic programming to pick the 12 segments that move most rigidly. The boundaries between them are the predicted hinges.
 
