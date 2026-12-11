@@ -117,7 +117,7 @@ cost(s, e)  = ‖W_[s,e)‖² − ‖Q_[s,e)ᵀ W_[s,e)‖²
 boundaries  = argmin over partitions into K = 12 contiguous segments of Σ_m cost(s_m, e_m)
 ```
 
-Here r_ij⁰ is the holo distance between Cα atoms i and j, u stacks the 3L displacements, and the first six modes are skipped because they move the whole chain rigidly. W_[s,e) is the block of W for residues s to e − 1, and Q_[s,e) is an orthonormal basis of the six rigid-body motions of those residues. So cost(s, e) measures how much of the soft motion inside the segment cannot be produced by moving it as one rigid body. Cut points are placed every 5 residues and segments never cross a chain break, and dynamic programming finds the partition with the smallest total cost exactly over these cut points.
+Here r_ij⁰ is the holo distance between Cα atoms i and j, and u collects the small displacements of all L residues, three numbers (x, y, z) per residue, so it has 3L entries. The first six modes are skipped because they move the whole chain rigidly. W_[s,e) is the block of W for residues s to e − 1, and Q_[s,e) is an orthonormal basis of the six rigid-body motions of those residues. So cost(s, e) measures how much of the soft motion inside the segment cannot be produced by moving it as one rigid body. Cut points are placed every 5 residues and segments never cross a chain break, and dynamic programming finds the partition with the smallest total cost exactly over these cut points.
 
 This is the same idea as TLSMD [8], with ANM fluctuations in place of B-factors.
 
