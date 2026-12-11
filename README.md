@@ -181,7 +181,7 @@ If (1) turns out large, the 12-segment representation itself is the limit, and t
 
 ### Broader impacts
 
-- **More realistic docking data.** If apo structures can be predicted accurately in under a second per chain, datasets such as PINDER can provide unbound inputs for many more complexes. Docking methods can then be trained and tested on the case they actually face in practice. At the per-chain times in the Section 1 table, predicting 100,000 chains would take about 57 GPU days with AlphaFold 3, before its CPU-heavy MSA search, but about 8 hours with ApoField, roughly 180 times faster. The two timings come from different GPUs and ApoField's leaves out feature preparation, so the ratio is a rough guide. This speed only pays off if ApoField is also accurate on flexible proteins, which is the gap this proposal targets.
+- **More realistic docking data.** If apo structures can be predicted accurately in under a second per chain, datasets such as PINDER can provide unbound inputs for many more complexes. Docking methods can then be trained and tested on the case they actually face in practice. ApoField is already much faster than AlphaFold 3 (Section 1 table), but this speed only pays off if it is also accurate on flexible proteins, which is the gap this proposal targets.
 - **Drug discovery.** Better apo models of flexible proteins show how binding sites open, close and move, which helps find binding pockets and design binders.
 - **Physics inside learned models.** The approach is a direct way to build a physics-based model (an elastic network) into the structure of a deep learning model, as its motion units rather than only as an input feature. The same idea could apply to other models that move proteins as rigid pieces.
 
