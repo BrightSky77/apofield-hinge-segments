@@ -92,11 +92,10 @@ I use ANM for four reasons.
 
 ### Connection to the course (CSCI 596)
 
-This proposal extends the molecular dynamics (MD) and parallel computing techniques covered in the class.
+This proposal extends the molecular dynamics (MD) techniques covered in the class.
 
 - **From MD to normal modes.** MD integrates Newton's equations of motion on a potential energy U(x). Near an energy minimum, U can be expanded to second order, U ≈ ½ Δxᵀ H Δx, where H is the Hessian (the matrix of second derivatives of U). Under this harmonic approximation the equations of motion can be solved exactly, and the solution is a set of independent vibrations along the eigenvectors of H (the normal modes), each with frequency √λ_k when all masses are equal. ANM is this approximation with the detailed force field replaced by identical springs between Cα atoms within a cutoff distance. This is the same cutoff-based pair interaction that the class MD program (pmd.c) handles with linked-list cells. One eigendecomposition, taking seconds, gives the slow collective motions that a full MD simulation would need microseconds or longer to sample. Unlike classical normal mode analysis, ANM needs no energy minimization, because every spring is at rest in the given holo structure, so that structure is the energy minimum by construction.
 - **Thermal amplitude of each mode.** By equipartition, the mean-square amplitude along mode k at temperature T is k_BT / λ_k. This is why I scale each mode by 1/√λ_k in the proposed approach, so that the soft modes, which move the most, count the most.
-- **Parallel computing at dataset scale.** The ANM and the boundary search are computed independently for each chain, so the work is embarrassingly parallel. Applying it to large datasets such as PINDER can be distributed across nodes with MPI or job arrays, and ApoField itself trains and runs on GPUs. In the preliminary experiment I already ran the chains in parallel across CPU cores with Python multiprocessing.
 
 ### Proposed approach
 
