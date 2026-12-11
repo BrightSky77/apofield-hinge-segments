@@ -8,6 +8,17 @@ Course research proposal building on ApoField, a holo→apo structure prediction
 
 ApoField predicts the unbound (apo) structure of a protein from its bound (holo) structure in about 0.27 s per chain by moving the chain as 12 rigid segments. It matches AlphaFold 3 overall but trails it by about 0.7 Å on proteins whose shape changes a lot. I hypothesize that part of this gap comes from where ApoField cuts the chain. Its segment boundaries start as equal-length blocks and are set from one averaged vector, so they can miss the hinges where proteins actually bend. I propose placing the boundaries at hinge positions found from an elastic network model of the holo structure alone. In a preliminary test on Docking Benchmark 5.5, hinge-based cuts lowered the best achievable error on large changes from 1.37 Å to 1.07 Å, closing about half of the gap to optimal cuts. The next step is to test this inside ApoField on its own PINDER data.
 
+## Goal and specific objectives
+
+**Goal.** Make fast holo→apo prediction accurate on proteins whose shape changes a lot, so that realistic apo structures can be produced at dataset scale. The specific problem is that ApoField moves the chain as 12 rigid segments, but nothing makes those segments end at the hinges where the protein actually bends.
+
+**Specific objectives.**
+
+1. **Diagnose.** Measure how much of ApoField's flex error comes from where its segments are cut (H1, on PINDER DEV).
+2. **Find hinges.** Place segment boundaries at hinges found from the holo structure alone with an elastic network model, and measure how far they can go without any training (done on DB5.5 in Section 4, to be repeated on PINDER).
+3. **Retrain.** Put the hinge boundaries into ApoField in three ways (V1 to V3 in Section 2) and retrain it.
+4. **Evaluate.** Test whether flex error drops without hurting rigid chains (H2), using the success criteria in Section 3.
+
 ## 1. Background and prior work
 
 ### Why holo→apo prediction matters
@@ -79,6 +90,15 @@ I use ANM for four reasons.
 - **It reveals rigid domains and hinges.** Regions that move together in the slow modes form quasi-rigid domains, and the boundaries between them are hinges [14]. These are the units ApoField's rigid segments should follow.
 - **It is fast and widely used.** A one-parameter spring model reproduces the slow modes of detailed force fields [12], so it takes about a second per chain, and it is a standard tool in packages such as ProDy [17]. ApoField already takes ANM features as input, including per-residue fluctuations and residue–residue dynamic correlations, but they reach its segment boundaries only through the averaged vector, so the residue-level hinge positions are blurred. This is an information bottleneck in the architecture. The novelty of this proposal is to let ANM define the model's motion units rather than serve as one more input feature, so that hinge information directly decides where the chain is cut.
 
+### Connection to the course (CSCI 596)
+
+This proposal extends the molecular dynamics (MD) and scientific computing techniques covered in the class.
+
+- **From MD to normal modes.** MD integrates Newton's equations of motion on a potential energy U(x). Near an energy minimum, U can be expanded to second order, U ≈ ½ Δxᵀ H Δx, where H is the Hessian (the matrix of second derivatives of U). Under this harmonic approximation the equations of motion have an exact solution: independent vibrations along the eigenvectors of H (the normal modes), each with frequency √λ_k. ANM is this approximation with the detailed force field replaced by identical springs between Cα atoms within a cutoff distance. This is the same cutoff-based pair interaction that the class MD program (pmd.c) handles with linked-list cells. One eigendecomposition, taking seconds, gives the slow collective motions that a full MD simulation would need microseconds or longer to sample.
+- **Thermal amplitude of each mode.** By equipartition, the mean-square amplitude along mode k at temperature T is k_BT / λ_k. This is why each mode is scaled by 1/√λ_k in the proposed approach: soft modes move the most.
+- **Parallel computing at dataset scale.** The ANM and the boundary search are computed independently for each chain, so the work is embarrassingly parallel. Applying it to large datasets such as PINDER can be distributed across nodes with MPI or job arrays, and ApoField itself trains and runs on GPUs.
+- **Scientific visualization.** Figures 1 and 2 visualize where hinge-based and equal-length boundaries fall on real holo and apo structures, and how much each boundary set can recover.
+
 ### Proposed approach
 
 I place the segment boundaries at hinge positions found from the holo structure alone.
@@ -147,6 +167,12 @@ All other settings stay as in the current model.
 - **24 equal-length segments** should lower the upper bound, but the model must then predict twice as many motions, so I expect it to help less than V1 at the same training budget.
 
 If (1) turns out large, the 12-segment representation itself is the limit, and the next step is more segments or a different representation. If (3) dominates, better boundaries alone cannot close the gap to AlphaFold 3, and the next step is to improve how the segment motions are predicted.
+
+### Broader impacts
+
+- **More realistic docking data.** If apo structures can be predicted accurately in under a second per chain, datasets such as PINDER can provide unbound inputs for many more complexes. Docking methods can then be trained and tested on the case they actually face in practice.
+- **Drug discovery.** Better apo models of flexible proteins show how binding sites open, close and move, which helps find binding pockets and design binders.
+- **Physics inside learned models.** The approach is a simple way to build a physics-based model (an elastic network) into the structure of a deep learning model, as its motion units rather than only as an input feature. The same idea could apply to other models that move proteins as rigid pieces.
 
 ## 4. Preliminary experiment
 
