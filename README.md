@@ -41,12 +41,13 @@ Proteins often change shape when they bind a partner. The bound structure is cal
 
 ### ApoField
 
-ApoField is a fast learned model that turns an existing holo structure into its apo form. It proceeds in four steps.
+ApoField is a fast learned model that turns an existing holo structure into its apo form. It proceeds in five steps.
 
 1. It starts from a per-residue blend of the holo and AlphaFold DB structures.
-2. It assigns residues softly to K = 12 segments along the sequence.
-3. It predicts one rigid motion (rotation and translation) per segment, then adds small per-residue corrections.
-4. At inference it shrinks small predicted motions back toward the starting structure.
+2. A Pairformer and IPA network reads the holo complex, AlphaFold DB and sequence embeddings, and produces one embedding vector per residue.
+3. It assigns residues softly to K = 12 segments along the sequence.
+4. It predicts one rigid motion (rotation and translation) per segment, then adds small per-residue corrections.
+5. At inference it shrinks small predicted motions back toward the starting structure.
 
 On the PINDER DEV set (global Cα Kabsch RMSD to the true apo, median, Å) it matches AlphaFold 3 overall at a fraction of the cost, but falls behind on chains that change a lot.
 
@@ -73,7 +74,9 @@ sigma_k = (L / K) * exp(b_k)
 G_ik    = softmax_k( 20 * [ log pi_k + log N(i; mu_k, sigma_k) ] )
 ```
 
-The parameters `a`, `b` and `pi` come from **one vector, the mean of the chain's residue embeddings**, and their output layer is zero-initialised. Training therefore starts from exactly equal-length blocks, and residue-level information reaches the boundaries only through an average. A segment can end up spanning a hinge. ApoField blends neighbouring segments softly and adds small per-residue corrections, but these are meant for small adjustments, so a large bend in the middle of a segment is hard to express.
+Here L is the chain length, K = 12 is the number of segments, N is a Gaussian density, and a_k, b_k and π_k shift, reshape and weight segment k. The factor 20 sharpens the boundaries, so each residue belongs almost entirely to one segment and only residues near a boundary are shared.
+
+The parameters `a`, `b` and `pi` come from **one vector, the mean of the chain's residue embeddings**, and their output layer is zero-initialised. ApoField is trained only with losses on the predicted coordinates against the true apo structure. The boundaries are never supervised directly, so they move only as far as those losses push them. Training therefore starts from exactly equal-length blocks, and residue-level information reaches the boundaries only through an average. A segment can end up spanning a hinge. ApoField blends neighbouring segments softly and adds small per-residue corrections, but these are meant for small adjustments, so a large bend in the middle of a segment is hard to express.
 
 ![Holo and apo structures, and equal-length versus hinge-based cuts](figs/fig1_concept.png)
 
