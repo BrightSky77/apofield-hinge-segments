@@ -109,6 +109,16 @@ I place the segment boundaries at hinge positions found from the holo structure 
 3. For each candidate contiguous segment, compute the part of the mode displacements that one rigid-body motion of that segment cannot explain.
 4. Use dynamic programming to pick the 12 segments that move most rigidly. The boundaries between them are the predicted hinges.
 
+```
+V(u)        = (γ/2) Σ_{i<j, |r_ij⁰| < 13 Å} ( |r_ij| − |r_ij⁰| )²   ≈   ½ uᵀ H u
+H w_k       = λ_k w_k ,     k = 7, …, 26
+W           = [ w_7/√λ_7 , … , w_26/√λ_26 ]                          (3L × 20)
+cost(s, e)  = ‖W_[s,e)‖² − ‖Q_[s,e)ᵀ W_[s,e)‖²
+boundaries  = argmin over partitions into K = 12 contiguous segments of Σ_m cost(s_m, e_m)
+```
+
+Here r_ij⁰ is the holo distance between Cα atoms i and j, u stacks the 3L displacements, and the first six modes are skipped because they move the whole chain rigidly. W_[s,e) is the block of W for residues s to e − 1, and Q_[s,e) is an orthonormal basis of the six rigid-body motions of those residues. So cost(s, e) measures how much of the soft motion inside the segment cannot be produced by moving it as one rigid body. Cut points are placed every 5 residues and segments never cross a chain break, and dynamic programming finds the partition with the smallest total cost exactly over these cut points.
+
 This is the same idea as TLSMD [8], with ANM fluctuations in place of B-factors.
 
 **A second hinge source.** ApoField already uses the AlphaFold DB (AFDB) structure [18] of each chain, which often resembles the apo form. Comparing holo with AFDB shows where the chain is actually bent differently, so I also test boundaries from the same dynamic programming that picks the 12 segments best explained by one rigid motion each when going from holo to AFDB.
