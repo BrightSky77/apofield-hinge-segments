@@ -158,7 +158,7 @@ All other settings stay as in the current model.
 
 ## 3. Expected results
 
-| Result | What I expect | What it would mean |
+| Measurement | What I expect | What it would mean |
 |---|---|---|
 | ApoField's learned boundaries | Close to equal-length blocks, with many segments spanning ANM hinges | H1 holds. The boundaries barely move from their initial state |
 | Representation limit (1) | Well below ApoField's 2.72 Å flex error | 12 rigid segments are enough if cut in the right places |
