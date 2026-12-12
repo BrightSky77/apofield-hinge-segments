@@ -215,7 +215,7 @@ For each chain I cut the holo structure into 12 rigid, sequence-contiguous piece
 | K = 6 | 1.81 Å | 1.39 Å |
 | K = 12 (default) | 1.37 Å | 1.07 Å |
 | K = 24 | 0.92 Å | 0.82 Å |
-| Cutoff 10 Å / 16 Å | 1.35 / 1.37 Å | 1.06 / 1.07 Å |
+| Cutoff 10 Å / 16 Å | 1.35 / 1.37 Å | 1.06 / 1.08 Å |
 | 10 / 40 modes | 1.37 / 1.37 Å | 1.07 / 1.07 Å |
 
 **Why not simply use more segments?** Equal-length cuts with 24 segments (0.92 Å) beat ANM cuts with 12 (1.07 Å). But at the same number of segments ANM always wins (0.82 Å against 0.92 Å at K = 24), so better boundaries help regardless of K. More segments also mean more motions to predict (144 numbers instead of 72 for 24 segments), and in a learned model this can add prediction error that the upper bound does not show. That is why the retraining plan includes a 24-segment baseline.
