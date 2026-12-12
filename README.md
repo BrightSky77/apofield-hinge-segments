@@ -26,7 +26,7 @@ ApoField predicts the unbound (apo) structure of a protein from its bound (holo)
 Proteins often change shape when they bind a partner. The bound structure is called holo and the unbound one apo. Many downstream tasks need the apo shape, because that is the state a protein is in before binding.
 
 - **Docking and binding prediction.** Real use cases start from unbound proteins. Methods tested on bound structures look far better than they are in practice, so realistic benchmarks and training sets need apo inputs.
-- **Drug discovery.** Comparing bound and unbound shapes shows how a binding site opens, closes or moves. This matters for finding binding pockets and designing binders.
+- **Drug discovery.** Comparing bound and unbound shapes shows how a binding site opens, closes or moves. This helps find pockets where a drug can bind and design molecules that fit them.
 - **Data scale.** Experimental apo structures are rare, and most proteins in the PDB have been solved only in complexes. Large datasets such as PINDER [1] therefore need apo structures that are predicted, not measured.
 
 ### Existing approaches
@@ -182,7 +182,7 @@ If (1) turns out large, the 12-segment representation itself is the limit, and t
 ### Broader impacts
 
 - **More realistic docking data.** If apo structures can be predicted accurately in under a second per chain, datasets such as PINDER can provide unbound inputs for many more complexes. Docking methods can then be trained and tested on the case they actually face in practice. ApoField is already much faster than AlphaFold 3 (Section 1 table), but this speed only pays off if it is also accurate on flexible proteins, which is the gap this proposal targets.
-- **Drug discovery.** Better apo models of flexible proteins show how binding sites open, close and move, which helps find binding pockets and design binders.
+- **Drug discovery.** Better apo models of flexible proteins show how binding sites open, close and move, which helps find pockets where a drug can bind and design molecules that fit them.
 - **Physics inside learned models.** The approach is a direct way to build a physics-based model (an elastic network) into the structure of a deep learning model, as its motion units rather than only as an input feature. The same idea could apply to other models that move proteins as rigid pieces.
 
 ## 4. Preliminary experiment
