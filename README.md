@@ -257,7 +257,7 @@ The code for this experiment is in `scripts/` (`bm5_hinge.py` and `ab_hinge_robu
 
 ## 5. Conclusion
 
-ApoField is fast enough to make apo structures available at dataset scale, but it loses accuracy on proteins that change shape a lot. This proposal identifies one concrete and testable cause, the placement of its rigid segment boundaries, and proposes placing them at hinges found with an elastic network model of the holo structure. I chose this method after comparing it with hinges from AlphaFold DB models, which performed comparably on large changes but are not always available. On a standard benchmark, hinge-based boundaries raise what 12 rigid segments can achieve, closing about half of the gap to optimal cuts. Whether this carries over to ApoField itself is the question the proposed experiments on PINDER will answer.
+ApoField is fast enough to make apo structures available at dataset scale, but it loses accuracy on proteins that change shape a lot (flex chains, holo–apo Cα RMSD above 2 Å). This proposal points to one concrete and testable cause, the placement of its rigid segment boundaries, and suggests placing them at hinges found with an elastic network model of the holo structure. Hinges from AlphaFold DB models performed comparably on flex chains but are not always available, so the holo-only model is the default. In an upper-bound test on Docking Benchmark 5.5, hinge-based boundaries lowered the error 12 rigid segments leave on flex chains from 1.37 Å to 1.07 Å, closing about half of the gap to the best possible cuts. Whether this carries over to ApoField itself is the question the proposed experiments on PINDER will answer.
 
 ## References
 
