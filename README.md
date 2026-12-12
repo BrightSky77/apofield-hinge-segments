@@ -191,7 +191,7 @@ To check whether this direction is worth pursuing, I ran the training-free compa
 
 For each chain I cut the holo structure into 12 rigid, sequence-contiguous pieces in three ways, moved each piece to best match the true apo, and measured the remaining Cα RMSD. I used the same flex, mid and rigid groups as the ApoField evaluation.
 
-- **Data.** All DB5.5 complexes with an unbound structure, from the [antibody–antigen benchmark](https://github.com/piercelab/antibody_benchmark) and [BM5-clean](https://github.com/haddocking/BM5-clean). After matching residues between bound and unbound files and removing very short or very long chains (antibody set 50 to 900 residues, other complexes 30 to 1,000), 497 chains remain.
+- **Data.** All DB5.5 complexes with an unbound structure, from the [antibody–antigen benchmark](https://github.com/piercelab/antibody_benchmark) and [BM5-clean](https://github.com/haddocking/BM5-clean). After matching residues between bound and unbound files, removing very short or very long chains (50 to 900 residues for the antibody set, 30 to 1,000 for the other complexes) and dropping 3 chains whose elastic network splits into disconnected pieces, 497 chains remain.
 - **Boundaries.** Equal-length cuts, hinge-based cuts from the holo ANM, and the best possible cuts chosen with the true apo. Equal-length cuts are where ApoField's boundaries start before training. Its trained boundaries may have moved away from them, which the diagnosis (H1) will check.
 
 ![Preliminary results on Docking Benchmark 5.5](figs/fig2_preliminary.png)
