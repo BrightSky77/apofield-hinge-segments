@@ -6,7 +6,7 @@ Course research proposal building on ApoField, a holo→apo structure prediction
 
 ## Abstract
 
-ApoField predicts the unbound (apo) structure of a protein from its bound (holo) structure in about 0.27 s per chain by moving the chain as 12 rigid segments. It matches AlphaFold 3 overall but trails it by about 0.7 Å on proteins whose shape changes a lot. I hypothesize that part of this gap comes from where ApoField cuts the chain. Its segment boundaries start as equal-length blocks and are set from one averaged vector, so they can miss the hinges where proteins actually bend. I propose placing the boundaries at hinge positions found from an elastic network model of the holo structure alone. In a preliminary test on Docking Benchmark 5.5, hinge-based cuts lowered the best achievable error on large changes from 1.37 Å to 1.07 Å, closing about half of the gap to optimal cuts. The next step is to test this inside ApoField on its own PINDER data.
+ApoField predicts the unbound (apo) structure of a protein from its bound (holo) structure in about 0.27 s per chain by moving the chain as 12 rigid segments. It matches AlphaFold 3 overall but trails it by about 0.7 Å on proteins whose shape changes a lot. I hypothesize that part of this gap comes from where ApoField cuts the chain. Its segment boundaries start as equal-length blocks and are set from one averaged vector, so they can miss the hinges where proteins actually bend. I propose placing the boundaries at hinge positions found from an elastic network model of the holo structure alone. In a preliminary test on Docking Benchmark 5.5, hinge-based cuts lowered the error 12 rigid segments leave on large changes from 1.37 Å to 1.07 Å, closing about half of the gap to the best possible cuts. The next step is to test this inside ApoField on its own PINDER data.
 
 ## Goal and specific objectives
 
@@ -191,7 +191,7 @@ To check whether this direction is worth pursuing, I ran the training-free compa
 
 For each chain I cut the holo structure into 12 rigid, sequence-contiguous pieces in three ways, moved each piece to best match the true apo, and measured the remaining Cα RMSD. I used the same flex, mid and rigid groups as the ApoField evaluation.
 
-- **Data.** All DB5.5 complexes with an unbound structure, from the [antibody–antigen benchmark](https://github.com/piercelab/antibody_benchmark) and [BM5-clean](https://github.com/haddocking/BM5-clean). After removing chains shorter than 30 or longer than 1,000 residues, 497 chains remain.
+- **Data.** All DB5.5 complexes with an unbound structure, from the [antibody–antigen benchmark](https://github.com/piercelab/antibody_benchmark) and [BM5-clean](https://github.com/haddocking/BM5-clean). After matching residues between bound and unbound files and removing very short or very long chains (antibody set 50 to 900 residues, other complexes 30 to 1,000), 497 chains remain.
 - **Boundaries.** Equal-length cuts, hinge-based cuts from the holo ANM, and the best possible cuts chosen with the true apo. Equal-length cuts are where ApoField's boundaries start before training. Its trained boundaries may have moved away from them, which the diagnosis (H1) will check.
 
 ![Preliminary results on Docking Benchmark 5.5](figs/fig2_preliminary.png)
