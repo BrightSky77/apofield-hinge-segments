@@ -27,7 +27,7 @@ Proteins often change shape when they bind a partner. The bound structure is cal
 
 - **Docking and binding prediction.** Real use cases start from unbound proteins. Methods tested on bound structures look far better than they are in practice, so realistic benchmarks and training sets need apo inputs.
 - **Drug discovery.** Comparing bound and unbound shapes shows how a binding site opens, closes or moves. This helps find pockets where a drug can bind and design molecules that fit them.
-- **Data scale.** Experimental apo structures are rare, and most proteins in the PDB have been solved only in complexes. Large datasets such as PINDER [1] therefore need apo structures that are predicted, not measured.
+- **Data scale.** Large datasets such as PINDER [1] are built from complexes in the PDB, and for most of them no experimental structure of the partners alone exists. The missing apo structures have to be predicted, so they are only as good as the model that predicts them.
 
 ### Existing approaches
 
